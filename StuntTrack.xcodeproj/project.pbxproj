@@ -17,18 +17,19 @@
 		00710000000000000000000A /* StuntTrackApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002E00000000000000000001 /* StuntTrackApp.swift */; };
 		00710000000000000000000B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 002F00000000000000000001 /* Models.swift */; };
 		00710000000000000000000C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003100000000000000000001 /* SettingsView.swift */; };
-		00710000000000000000000D /* DataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003200000000000000000001 /* DataService.swift */; };
 		00710000000000000000000E /* CoreDataStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003300000000000000000001 /* CoreDataStack.swift */; };
 		007200000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 002400000000000000000001 /* Assets.xcassets */; };
-		007200000000000000000002 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 002500000000000000000001 /* Preview Assets.xcassets */; };
 		007200000000000000000003 /* (null) in Resources */ = {isa = PBXBuildFile; };
+		1F2CB7DD2E52989000710F27 /* DataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003200000000000000000001 /* DataService.swift */; };
+		1F2CB7DF2E529A0800710F27 /* RoutineEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2CB7DE2E529A0800710F27 /* RoutineEditorView.swift */; };
+		1F2CB7E12E529A2000710F27 /* SectionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2CB7E02E529A2000710F27 /* SectionEditorView.swift */; };
+		1F2CB7E32E529A2E00710F27 /* RoutinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2CB7E22E529A2E00710F27 /* RoutinesView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		002000000000000000000001 /* StuntTrack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StuntTrack.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		002300000000000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		002400000000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		002500000000000000000001 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		002700000000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		002800000000000000000001 /* Team.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Team.swift; sourceTree = "<group>"; };
 		002900000000000000000001 /* Attempt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Attempt.swift; sourceTree = "<group>"; };
@@ -41,6 +42,9 @@
 		003100000000000000000001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		003200000000000000000001 /* DataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataService.swift; sourceTree = "<group>"; };
 		003300000000000000000001 /* CoreDataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataStack.swift; sourceTree = "<group>"; };
+		1F2CB7DE2E529A0800710F27 /* RoutineEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineEditorView.swift; sourceTree = "<group>"; };
+		1F2CB7E02E529A2000710F27 /* SectionEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionEditorView.swift; sourceTree = "<group>"; };
+		1F2CB7E22E529A2E00710F27 /* RoutinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutinesView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -59,7 +63,6 @@
 			children = (
 				001200000000000000000001 /* Products */,
 				001400000000000000000001 /* StuntTrack */,
-				001300000000000000000001 /* Preview Content */,
 			);
 			sourceTree = "<group>";
 		};
@@ -70,14 +73,6 @@
 			);
 			name = Products;
 			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		001300000000000000000001 /* Preview Content */ = {
-			isa = PBXGroup;
-			children = (
-				002500000000000000000001 /* Preview Assets.xcassets */,
-			);
-			path = "Preview Content";
-			sourceTree = "<group>";
 		};
 		001400000000000000000001 /* StuntTrack */ = {
 			isa = PBXGroup;
@@ -109,6 +104,9 @@
 			children = (
 				002A00000000000000000001 /* TeamListView.swift */,
 				002B00000000000000000001 /* TeamDetailView.swift */,
+				1F2CB7E02E529A2000710F27 /* SectionEditorView.swift */,
+				1F2CB7DE2E529A0800710F27 /* RoutineEditorView.swift */,
+				1F2CB7E22E529A2E00710F27 /* RoutinesView.swift */,
 				002C00000000000000000001 /* TrackAttemptView.swift */,
 				002D00000000000000000001 /* LeaderboardView.swift */,
 				003100000000000000000001 /* SettingsView.swift */,
@@ -182,7 +180,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				007200000000000000000002 /* Preview Assets.xcassets in Resources */,
 				007200000000000000000001 /* Assets.xcassets in Resources */,
 				007200000000000000000003 /* (null) in Resources */,
 			);
@@ -196,16 +193,19 @@
 			buildActionMask = 2147483647;
 			files = (
 				007100000000000000000003 /* ContentView.swift in Sources */,
+				1F2CB7E12E529A2000710F27 /* SectionEditorView.swift in Sources */,
 				00710000000000000000000A /* StuntTrackApp.swift in Sources */,
 				007100000000000000000004 /* Team.swift in Sources */,
+				1F2CB7DD2E52989000710F27 /* DataService.swift in Sources */,
 				007100000000000000000005 /* Attempt.swift in Sources */,
 				007100000000000000000006 /* TeamListView.swift in Sources */,
 				007100000000000000000007 /* TeamDetailView.swift in Sources */,
 				007100000000000000000008 /* TrackAttemptView.swift in Sources */,
+				1F2CB7DF2E529A0800710F27 /* RoutineEditorView.swift in Sources */,
 				007100000000000000000009 /* LeaderboardView.swift in Sources */,
 				00710000000000000000000B /* Models.swift in Sources */,
 				00710000000000000000000C /* SettingsView.swift in Sources */,
-				00710000000000000000000D /* DataService.swift in Sources */,
+				1F2CB7E32E529A2E00710F27 /* RoutinesView.swift in Sources */,
 				00710000000000000000000E /* CoreDataStack.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

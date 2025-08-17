@@ -1,13 +1,13 @@
 import Foundation
 
-struct Team: Identifiable, Codable {
-    let id: String
-    var name: String
-    var hitRate: Double?
-    var totalDeductions: Double?
-    var attempts: Int?
+public struct Team: Identifiable, Codable {
+    public let id: String
+    public var name: String
+    public var hitRate: Double?
+    public var totalDeductions: Double?
+    public var attempts: Int?
     
-    init(id: String, name: String, hitRate: Double? = nil, totalDeductions: Double? = nil, attempts: Int? = nil) {
+    public init(id: String, name: String, hitRate: Double? = nil, totalDeductions: Double? = nil, attempts: Int? = nil) {
         self.id = id
         self.name = name
         self.hitRate = hitRate
@@ -16,7 +16,7 @@ struct Team: Identifiable, Codable {
     }
     
     // Computed property for deductions per attempt
-    var deductionsPerAttempt: Double? {
+    public var deductionsPerAttempt: Double? {
         guard let totalDeductions = totalDeductions,
               let attempts = attempts,
               attempts > 0 else { return nil }
@@ -24,7 +24,7 @@ struct Team: Identifiable, Codable {
     }
     
     // Formatted hit rate for display
-    var formattedHitRate: String {
+    public var formattedHitRate: String {
         if let hitRate = hitRate {
             return "\(Int(round(hitRate)))%"
         }
@@ -32,7 +32,7 @@ struct Team: Identifiable, Codable {
     }
     
     // Formatted deductions for display
-    var formattedDeductions: String {
+    public var formattedDeductions: String {
         if let totalDeductions = totalDeductions {
             return String(format: "%.2f", totalDeductions)
         }
@@ -40,7 +40,7 @@ struct Team: Identifiable, Codable {
     }
     
     // Formatted attempts for display
-    var formattedAttempts: String {
+    public var formattedAttempts: String {
         if let attempts = attempts {
             return "\(attempts)"
         }
@@ -48,7 +48,7 @@ struct Team: Identifiable, Codable {
     }
     
     // Formatted deductions per attempt for display
-    var formattedDeductionsPerAttempt: String {
+    public var formattedDeductionsPerAttempt: String {
         if let deductionsPerAttempt = deductionsPerAttempt {
             return String(format: "%.3f", deductionsPerAttempt)
         }
@@ -58,7 +58,7 @@ struct Team: Identifiable, Codable {
 
 // MARK: - Sample Data
 extension Team {
-    static let sampleData: [Team] = [
+    public static let sampleData: [Team] = [
         Team(id: "nfinity", name: "Nfinity", hitRate: 92.5, totalDeductions: 1.25, attempts: 135),
         Team(id: "lady-a", name: "Lady A", hitRate: 88.2, totalDeductions: 2.10, attempts: 142),
         Team(id: "resistance", name: "Resistance", hitRate: 95.1, totalDeductions: 0.75, attempts: 128),

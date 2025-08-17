@@ -3,6 +3,9 @@ import SwiftUI
 struct TeamDetailView: View {
     let team: Team
     @State private var attempts: [Attempt] = []
+    @State private var showingRoutineEditor = false
+    @State private var routineTemplate: RoutineTemplate?
+    @EnvironmentObject private var dataService: DataService
     
     var body: some View {
         ScrollView {
@@ -32,6 +35,44 @@ struct TeamDetailView: View {
                 }
                 .padding(.horizontal)
                 
+                // Routine Management
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Routine Management")
+                        .font(.headline)
+                        .padding(.horizontal)
+                    
+                    HStack {
+                        Button(action: { showingRoutineEditor = true }) {
+                            HStack {
+                                Image(systemName: "figure.cheerleading")
+                                Text("Edit Routine")
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color.blue)
+                            .foregroundColor(.white)
+                            .cornerRadius(10)
+                        }
+                        
+                        if let template = routineTemplate {
+                            Button(action: { 
+                                // TODO: Clone routine functionality
+                            }) {
+                                HStack {
+                                    Image(systemName: "doc.on.doc")
+                                    Text("Clone")
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.green)
+                                .foregroundColor(.white)
+                                .cornerRadius(10)
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                
                 // Recent Attempts
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Recent Attempts")
@@ -59,6 +100,11 @@ struct TeamDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             loadTeamAttempts()
+            loadRoutineTemplate()
+        }
+        .sheet(isPresented: $showingRoutineEditor) {
+            RoutineEditorView(team: team, template: routineTemplate)
+                .environmentObject(dataService)
         }
     }
     
@@ -66,6 +112,19 @@ struct TeamDetailView: View {
         // TODO: Load attempts for this team from data source
         // For now, filter sample data
         attempts = Attempt.sampleData.filter { $0.teamId == team.id }
+    }
+    
+    private func loadRoutineTemplate() {
+        Task {
+            do {
+                let templates = try await dataService.fetchRoutineTemplates(for: team.id)
+                await MainActor.run {
+                    routineTemplate = templates.first
+                }
+            } catch {
+                print("Failed to load routine template: \(error)")
+            }
+        }
     }
 }
 

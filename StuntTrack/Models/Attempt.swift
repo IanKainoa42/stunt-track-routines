@@ -1,14 +1,14 @@
 import Foundation
 
-struct Attempt: Identifiable, Codable {
-    let id: String
-    let teamId: String
-    let type: AttemptType
-    let deduction: Double?
-    let timestamp: Date
-    let notes: String?
+public struct Attempt: Identifiable, Codable {
+    public let id: String
+    public let teamId: String
+    public let type: AttemptType
+    public let deduction: Double?
+    public let timestamp: Date
+    public let notes: String?
     
-    init(id: String = UUID().uuidString, teamId: String, type: AttemptType, deduction: Double? = nil, timestamp: Date = Date(), notes: String? = nil) {
+    public init(id: String = UUID().uuidString, teamId: String, type: AttemptType, deduction: Double? = nil, timestamp: Date = Date(), notes: String? = nil) {
         self.id = id
         self.teamId = teamId
         self.type = type
@@ -18,7 +18,7 @@ struct Attempt: Identifiable, Codable {
     }
 }
 
-enum AttemptType: String, CaseIterable, Codable {
+public enum AttemptType: String, CaseIterable, Codable {
     case stunt = "stunt"
     case fall = "fall"
     case bubble = "bubble"
@@ -26,7 +26,7 @@ enum AttemptType: String, CaseIterable, Codable {
     case touch = "touch"
     case mess = "mess"
     
-    var displayName: String {
+    public var displayName: String {
         switch self {
         case .stunt: return "Stunt"
         case .fall: return "Fall"
@@ -37,7 +37,7 @@ enum AttemptType: String, CaseIterable, Codable {
         }
     }
     
-    var color: String {
+    public var color: String {
         switch self {
         case .stunt: return "green"
         case .fall: return "red"
@@ -48,7 +48,7 @@ enum AttemptType: String, CaseIterable, Codable {
         }
     }
     
-    var emoji: String {
+    public var emoji: String {
         switch self {
         case .stunt: return "⭐"
         case .fall: return "💥"
@@ -59,14 +59,14 @@ enum AttemptType: String, CaseIterable, Codable {
         }
     }
     
-    var isSuccessful: Bool {
+    public var isSuccessful: Bool {
         return self == .stunt
     }
 }
 
 // MARK: - Sample Data
 extension Attempt {
-    static let sampleData: [Attempt] = [
+    public static let sampleData: [Attempt] = [
         Attempt(teamId: "nfinity", type: .stunt, timestamp: Date().addingTimeInterval(-3600)),
         Attempt(teamId: "nfinity", type: .fall, deduction: 0.5, timestamp: Date().addingTimeInterval(-1800)),
         Attempt(teamId: "lady-a", type: .stunt, timestamp: Date().addingTimeInterval(-900)),

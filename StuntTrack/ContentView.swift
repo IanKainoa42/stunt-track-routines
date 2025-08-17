@@ -12,6 +12,13 @@ struct ContentView: View {
                     Text("Teams")
                 }
             
+            // TODO: Uncomment when RoutinesView is properly linked
+            // RoutinesView()
+            //     .tabItem {
+            //         Image(systemName: "figure.cheerleading")
+            //         Text("Routines")
+            //     }
+            
             TrackAttemptView()
                 .tabItem {
                     Image(systemName: "plus.circle.fill")

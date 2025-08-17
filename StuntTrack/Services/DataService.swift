@@ -1,8 +1,9 @@
 import Foundation
 import Combine
+import SwiftUI
 
 // MARK: - Data Service Protocol
-protocol DataServiceProtocol {
+protocol DataServiceProtocol: ObservableObject {
     func fetchTeams() async throws -> [Team]
     func saveTeam(_ team: Team) async throws
     func deleteTeam(_ teamId: String) async throws
@@ -21,7 +22,7 @@ protocol DataServiceProtocol {
 }
 
 // MARK: - Data Service Implementation
-class DataService: DataServiceProtocol, ObservableObject {
+class DataService: DataServiceProtocol {
     static let shared = DataService()
     
     @Published var teams: [Team] = []
@@ -29,21 +30,16 @@ class DataService: DataServiceProtocol, ObservableObject {
     @Published var routineTemplates: [RoutineTemplate] = []
     @Published var runRecords: [RunRecord] = []
     
-    private var cancellables = Set<AnyCancellable>()
-    
     private init() {
-        // Load initial data
-        Task {
-            await loadInitialData()
-        }
+        loadInitialData()
     }
     
     // MARK: - Initial Data Loading
-    private func loadInitialData() async {
-        await MainActor.run {
-            self.teams = Team.sampleData
-            self.attempts = Attempt.sampleData
-        }
+    private func loadInitialData() {
+        self.teams = Team.sampleData
+        self.attempts = Attempt.sampleData
+        self.routineTemplates = RoutineTemplate.sampleData
+        self.runRecords = RunRecord.sampleData
     }
     
     // MARK: - Team Management
@@ -64,8 +60,12 @@ class DataService: DataServiceProtocol, ObservableObject {
     func deleteTeam(_ teamId: String) async throws {
         await MainActor.run {
             self.teams.removeAll { $0.id == teamId }
-            // Also remove attempts for this team
             self.attempts.removeAll { $0.teamId == teamId }
+            // Remove routine templates and run records for this team
+            if let teamUUID = UUID(uuidString: teamId) {
+                self.routineTemplates.removeAll { $0.teamId == teamUUID }
+                self.runRecords.removeAll { $0.teamId == teamUUID }
+            }
         }
     }
     
@@ -98,37 +98,57 @@ class DataService: DataServiceProtocol, ObservableObject {
     
     // MARK: - Routine Template Management
     func fetchRoutineTemplates(for teamId: String?) async throws -> [RoutineTemplate] {
-        // For now, return empty array - implement when needed
-        return []
+        if let teamId = teamId, let teamUUID = UUID(uuidString: teamId) {
+            return routineTemplates.filter { $0.teamId == teamUUID }
+        }
+        return routineTemplates
     }
     
     func saveRoutineTemplate(_ template: RoutineTemplate) async throws {
-        // Implement when needed
+        await MainActor.run {
+            if let index = self.routineTemplates.firstIndex(where: { $0.id == template.id }) {
+                self.routineTemplates[index] = template
+            } else {
+                self.routineTemplates.append(template)
+            }
+        }
     }
     
     func deleteRoutineTemplate(_ templateId: UUID) async throws {
-        // Implement when needed
+        await MainActor.run {
+            self.routineTemplates.removeAll { $0.id == templateId }
+        }
     }
     
     // MARK: - Run Record Management
     func fetchRunRecords(for teamId: String?) async throws -> [RunRecord] {
-        // For now, return empty array - implement when needed
-        return []
+        if let teamId = teamId, let teamUUID = UUID(uuidString: teamId) {
+            return runRecords.filter { $0.teamId == teamUUID }
+        }
+        return runRecords
     }
     
     func saveRunRecord(_ record: RunRecord) async throws {
-        // Implement when needed
+        await MainActor.run {
+            if let index = self.runRecords.firstIndex(where: { $0.id == record.id }) {
+                self.runRecords[index] = record
+            } else {
+                self.runRecords.append(record)
+            }
+        }
     }
     
     func deleteRunRecord(_ recordId: UUID) async throws {
-        // Implement when needed
+        await MainActor.run {
+            self.runRecords.removeAll { $0.id == recordId }
+        }
     }
     
     // MARK: - Helper Methods
     private func updateTeamStats(for teamId: String) async {
         let teamAttempts = attempts.filter { $0.teamId == teamId }
         let totalAttempts = teamAttempts.count
-        let successfulAttempts = teamAttempts.filter { $0.type == .stunt }.count
+        let successfulAttempts = teamAttempts.filter { $0.type == AttemptType.stunt }.count
         let totalDeductions = teamAttempts.reduce(0) { $0 + ($1.deduction ?? 0) }
         
         let hitRate = totalAttempts > 0 ? Double(successfulAttempts) / Double(totalAttempts) * 100 : 0
@@ -145,51 +165,29 @@ class DataService: DataServiceProtocol, ObservableObject {
 }
 
 // MARK: - Mock Data Service for Preview
-class MockDataService: DataServiceProtocol, ObservableObject {
+class MockDataService: DataServiceProtocol {
     @Published var teams: [Team] = Team.sampleData
     @Published var attempts: [Attempt] = Attempt.sampleData
-    @Published var routineTemplates: [RoutineTemplate] = []
-    @Published var runRecords: [RunRecord] = []
+    @Published var routineTemplates: [RoutineTemplate] = RoutineTemplate.sampleData
+    @Published var runRecords: [RunRecord] = RunRecord.sampleData
     
     func fetchTeams() async throws -> [Team] { return Team.sampleData }
-    func saveTeam(_ team: Team) async throws { 
-        await MainActor.run {
-            if let index = self.teams.firstIndex(where: { $0.id == team.id }) {
-                self.teams[index] = team
-            } else {
-                self.teams.append(team)
-            }
-        }
-    }
-    func deleteTeam(_ teamId: String) async throws { 
-        await MainActor.run {
-            self.teams.removeAll { $0.id == teamId }
-        }
-    }
+    func saveTeam(_ team: Team) async throws { }
+    func deleteTeam(_ teamId: String) async throws { }
     
     func fetchAttempts(for teamId: String?) async throws -> [Attempt] { 
         return teamId != nil ? Attempt.sampleData.filter { $0.teamId == teamId } : Attempt.sampleData 
     }
-    func saveAttempt(_ attempt: Attempt) async throws { 
-        await MainActor.run {
-            if let index = self.attempts.firstIndex(where: { $0.id == attempt.id }) {
-                self.attempts[index] = attempt
-            } else {
-                self.attempts.insert(attempt, at: 0)
-            }
-        }
-    }
-    func deleteAttempt(_ attemptId: String) async throws { 
-        await MainActor.run {
-            self.attempts.removeAll { $0.id == attemptId }
-        }
-    }
+    func saveAttempt(_ attempt: Attempt) async throws { }
+    func deleteAttempt(_ attemptId: String) async throws { }
     
-    func fetchRoutineTemplates(for teamId: String?) async throws -> [RoutineTemplate] { return [] }
+    func fetchRoutineTemplates(for teamId: String?) async throws -> [RoutineTemplate] { 
+        return RoutineTemplate.sampleData 
+    }
     func saveRoutineTemplate(_ template: RoutineTemplate) async throws { }
     func deleteRoutineTemplate(_ templateId: UUID) async throws { }
     
-    func fetchRunRecords(for teamId: String?) async throws -> [RunRecord] { return [] }
+    func fetchRunRecords(for teamId: String?) async throws -> [RunRecord] { return RunRecord.sampleData }
     func saveRunRecord(_ record: RunRecord) async throws { }
     func deleteRunRecord(_ recordId: UUID) async throws { }
 }

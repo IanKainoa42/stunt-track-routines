@@ -41,6 +41,85 @@ public struct RoutineTemplate: Codable, Identifiable {
     }
 }
 
+// MARK: - Sample Data
+extension RoutineTemplate {
+    static let sampleData: [RoutineTemplate] = [
+        RoutineTemplate(
+            teamId: UUID(),
+            teamName: "Nfinity",
+            sections: [
+                RoutineSection(
+                    name: "Opening",
+                    order: 1,
+                    components: [
+                        SectionComponent(category: .stunts, count: 3),
+                        SectionComponent(category: .jumps, count: 2),
+                        SectionComponent(category: .dance, count: 1)
+                    ]
+                ),
+                RoutineSection(
+                    name: "Build 1",
+                    order: 2,
+                    components: [
+                        SectionComponent(category: .stunts, count: 4),
+                        SectionComponent(category: .tumbling, count: 2),
+                        SectionComponent(category: .pyramids, count: 1)
+                    ]
+                ),
+                RoutineSection(
+                    name: "Build 2",
+                    order: 3,
+                    components: [
+                        SectionComponent(category: .stunts, count: 3),
+                        SectionComponent(category: .tosses, count: 2),
+                        SectionComponent(category: .tumbling, count: 1)
+                    ]
+                ),
+                RoutineSection(
+                    name: "Closing",
+                    order: 4,
+                    components: [
+                        SectionComponent(category: .stunts, count: 2),
+                        SectionComponent(category: .dance, count: 2),
+                        SectionComponent(category: .jumps, count: 1)
+                    ]
+                )
+            ]
+        ),
+        RoutineTemplate(
+            teamId: UUID(),
+            teamName: "Lady A",
+            sections: [
+                RoutineSection(
+                    name: "Intro",
+                    order: 1,
+                    components: [
+                        SectionComponent(category: .stunts, count: 2),
+                        SectionComponent(category: .jumps, count: 3)
+                    ]
+                ),
+                RoutineSection(
+                    name: "Middle",
+                    order: 2,
+                    components: [
+                        SectionComponent(category: .stunts, count: 5),
+                        SectionComponent(category: .tumbling, count: 3),
+                        SectionComponent(category: .pyramids, count: 2)
+                    ]
+                ),
+                RoutineSection(
+                    name: "Finale",
+                    order: 3,
+                    components: [
+                        SectionComponent(category: .stunts, count: 3),
+                        SectionComponent(category: .dance, count: 2)
+                    ]
+                )
+            ]
+        )
+    ]
+}
+
 // MARK: - Run Logging
 public struct RunComponentRef: Codable, Identifiable, Hashable {
     public let id: UUID
@@ -117,4 +196,31 @@ public enum SkillCategory: String, CaseIterable, Codable {
         case .tosses: return "yellow"
         }
     }
+}
+
+// MARK: - RunRecord Sample Data
+extension RunRecord {
+    static let sampleData: [RunRecord] = [
+        RunRecord(
+            teamId: UUID(),
+            templateId: UUID(),
+            components: [],
+            totalScore: 95.5,
+            notes: "Great routine, minor stumble on pyramid"
+        ),
+        RunRecord(
+            teamId: UUID(),
+            templateId: UUID(),
+            components: [],
+            totalScore: 88.0,
+            notes: "Basket toss was off"
+        ),
+        RunRecord(
+            teamId: UUID(),
+            templateId: UUID(),
+            components: [],
+            totalScore: 92.0,
+            notes: "Solid performance overall"
+        )
+    ]
 }
