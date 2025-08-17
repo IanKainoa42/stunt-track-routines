@@ -41,6 +41,36 @@
 - **Data backup and restore** options
 - **Error handling** and recovery
 
+### 📝 Routine Management
+- **Create and edit routines** with custom sections and components
+- **Template-based routine building** for consistency
+- **Section-by-section breakdown** with skill categorization
+- **Routine scoring and tracking** for performance analysis
+- **Reusable routine templates** for different teams
+
+---
+
+## 🔧 Recent Improvements & Fixes
+
+### ✅ Type Resolution & Build Fixes (Latest Update)
+- **Fixed compilation errors** - Resolved "Cannot find type" errors in DataService
+- **Improved data architecture** - Made model types consistently public across the codebase
+- **Enhanced routine management** - Added comprehensive routine editing and template system
+- **Better code organization** - Moved DataService to proper Services directory structure
+- **Xcode project optimization** - Ensured all view files are properly included in build target
+
+### 🆕 New Features Added
+- **RoutineEditorView** - Complete routine creation and editing interface
+- **SectionEditorView** - Detailed section management for routines
+- **RoutinesView** - List and manage all routine templates
+- **Enhanced DataService** - Improved data management with routine template support
+
+### 🛠️ Technical Improvements
+- **Public API consistency** - All model types now have proper public access modifiers
+- **Better error handling** - Improved type safety and compilation reliability
+- **Modular architecture** - Cleaner separation between Models, Services, and Views
+- **Build optimization** - Resolved all Swift compiler type resolution issues
+
 ---
 
 ## 🏗️ Technical Architecture
@@ -78,6 +108,9 @@ StuntTrack/
 │   ├── TeamDetailView.swift    # Detailed team information
 │   ├── TrackAttemptView.swift  # Log new attempts
 │   ├── LeaderboardView.swift   # Team rankings
+│   ├── RoutineEditorView.swift # Create and edit routines
+│   ├── SectionEditorView.swift # Manage routine sections
+│   ├── RoutinesView.swift      # List and manage routines
 │   └── SettingsView.swift      # App settings and preferences
 ├── 🔧 Services/
 │   └── DataService.swift       # Data management service
