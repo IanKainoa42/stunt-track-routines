@@ -50,7 +50,7 @@ struct TeamListView: View {
     
     private func refreshTeams() async {
         do {
-            try await dataService.fetchTeams()
+            let _ = try await dataService.fetchTeams()
         } catch {
             await MainActor.run {
                 errorMessage = "Failed to refresh teams: \(error.localizedDescription)"

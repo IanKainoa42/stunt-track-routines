@@ -85,14 +85,14 @@ struct ComponentRowView: View {
                 }
             }
             .pickerStyle(MenuPickerStyle())
-            .onChange(of: component.category) { _ in
+            .onChange(of: component.category) { oldValue, newValue in
                 onUpdate(component)
             }
             
             Spacer()
             
             Stepper("Count: \(component.count)", value: $component.count, in: 1...20)
-                .onChange(of: component.count) { _ in
+                .onChange(of: component.count) { oldValue, newValue in
                     onUpdate(component)
                 }
         }

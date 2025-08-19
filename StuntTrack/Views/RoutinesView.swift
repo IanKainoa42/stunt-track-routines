@@ -16,7 +16,7 @@ struct RoutinesView: View {
         
         // Filter by team if selected
         if let teamFilter = selectedTeamFilter {
-            routines = routines.filter { $0.teamId.uuidString == teamFilter }
+            routines = routines.filter { $0.teamId == teamFilter }
         }
         
         // Filter by search text
@@ -122,7 +122,7 @@ struct RoutinesView: View {
             }
             .sheet(isPresented: $showingRoutineEditor) {
                 if let routine = routineToEdit {
-                    RoutineEditorView(team: Team(id: routine.teamId.uuidString, name: routine.teamName), template: routine)
+                                            RoutineEditorView(team: Team(id: routine.teamId, name: routine.teamName), template: routine)
                         .environmentObject(dataService)
                 }
             }
@@ -336,7 +336,7 @@ struct CreateRoutineView: View {
         isCreating = true
         
         let newRoutine = RoutineTemplate(
-            teamId: UUID(uuidString: team.id) ?? UUID(),
+            teamId: team.id,
             teamName: team.name,
             sections: []
         )

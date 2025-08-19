@@ -20,7 +20,7 @@ struct RoutineEditorView: View {
             self._routineTemplate = State(initialValue: template)
         } else {
             self._routineTemplate = State(initialValue: RoutineTemplate(
-                teamId: UUID(uuidString: team.id) ?? UUID(),
+                teamId: team.id,
                 teamName: team.name,
                 sections: []
             ))
@@ -143,7 +143,7 @@ struct RoutineEditorView: View {
     private func deleteSection(_ section: RoutineSection) {
         routineTemplate.sections.removeAll { $0.id == section.id }
         // Reorder remaining sections
-        for (index, section) in routineTemplate.sections.enumerated() {
+        for (index, _) in routineTemplate.sections.enumerated() {
             routineTemplate.sections[index].order = index
         }
     }
@@ -151,7 +151,7 @@ struct RoutineEditorView: View {
     private func deleteSections(offsets: IndexSet) {
         routineTemplate.sections.remove(atOffsets: offsets)
         // Reorder remaining sections
-        for (index, section) in routineTemplate.sections.enumerated() {
+        for (index, _) in routineTemplate.sections.enumerated() {
             routineTemplate.sections[index].order = index
         }
     }
@@ -159,7 +159,7 @@ struct RoutineEditorView: View {
     private func moveSections(from source: IndexSet, to destination: Int) {
         routineTemplate.sections.move(fromOffsets: source, toOffset: destination)
         // Update order after move
-        for (index, section) in routineTemplate.sections.enumerated() {
+        for (index, _) in routineTemplate.sections.enumerated() {
             routineTemplate.sections[index].order = index
         }
     }

@@ -10,6 +10,8 @@ struct LeaderboardView: View {
         case attempts = "Attempts"
         case deductions = "Deductions"
         case name = "Name"
+        case fullOutPerformance = "Full Out"
+        case tumblePerformance = "Tumble Focus"
         
         var icon: String {
             switch self {
@@ -17,6 +19,8 @@ struct LeaderboardView: View {
             case .attempts: return "number.circle"
             case .deductions: return "minus.circle"
             case .name: return "textformat"
+            case .fullOutPerformance: return "🏃‍♀️"
+            case .tumblePerformance: return "🤸"
             }
         }
     }
@@ -31,6 +35,24 @@ struct LeaderboardView: View {
             return teams.sorted { ($0.totalDeductions ?? 0) < ($1.totalDeductions ?? 0) }
         case .name:
             return teams.sorted { $0.name < $1.name }
+        case .fullOutPerformance:
+            return teams.sorted { team1, team2 in
+                let team1Stats = MockDataService().getRunThruStats(for: team1.id)[.fullOut]
+                let team2Stats = MockDataService().getRunThruStats(for: team2.id)[.fullOut]
+                let team1HitRate = team1Stats?.hitRate ?? 0
+                let team2HitRate = team2Stats?.hitRate ?? 0
+                return team1HitRate > team2HitRate
+            }
+        case .tumblePerformance:
+            return teams.sorted {
+ team1,
+                team2 in
+                let team1Stats = MockDataService().getRunThruStats(for: team1.id)[.tumbleFullOut]
+                let team2Stats = MockDataService().getRunThruStats(for: team2.id)[.tumbleFullOut]
+                let team1HitRate = team1Stats?.hitRate ?? 0
+                let team2HitRate = team2Stats?.hitRate ?? 0
+                return team1HitRate > team2HitRate
+            }
         }
     }
     
@@ -155,6 +177,12 @@ struct LeaderboardRowView: View {
             return team.formattedDeductions
         case .name:
             return team.formattedHitRate
+        case .fullOutPerformance:
+            let stats = MockDataService().getRunThruStats(for: team.id)[.fullOut]
+            return stats?.formattedHitRate ?? "—"
+        case .tumblePerformance:
+                let stats = MockDataService().getRunThruStats(for: team.id)[.tumbleFullOut]
+            return stats?.formattedHitRate ?? "—"
         }
     }
     
@@ -168,6 +196,10 @@ struct LeaderboardRowView: View {
             return .red
         case .name:
             return .green
+        case .fullOutPerformance:
+            return .orange
+        case .tumblePerformance:
+            return .purple
         }
     }
 }

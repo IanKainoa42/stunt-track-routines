@@ -24,6 +24,7 @@
 		1F2CB7DF2E529A0800710F27 /* RoutineEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2CB7DE2E529A0800710F27 /* RoutineEditorView.swift */; };
 		1F2CB7E12E529A2000710F27 /* SectionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2CB7E02E529A2000710F27 /* SectionEditorView.swift */; };
 		1F2CB7E32E529A2E00710F27 /* RoutinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2CB7E22E529A2E00710F27 /* RoutinesView.swift */; };
+		1FBA962D2E54EE4F00DC42CF /* TeamRosterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBA962C2E54EE4F00DC42CF /* TeamRosterView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +46,7 @@
 		1F2CB7DE2E529A0800710F27 /* RoutineEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineEditorView.swift; sourceTree = "<group>"; };
 		1F2CB7E02E529A2000710F27 /* SectionEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionEditorView.swift; sourceTree = "<group>"; };
 		1F2CB7E22E529A2E00710F27 /* RoutinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutinesView.swift; sourceTree = "<group>"; };
+		1FBA962C2E54EE4F00DC42CF /* TeamRosterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamRosterView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -107,6 +109,7 @@
 				1F2CB7E02E529A2000710F27 /* SectionEditorView.swift */,
 				1F2CB7DE2E529A0800710F27 /* RoutineEditorView.swift */,
 				1F2CB7E22E529A2E00710F27 /* RoutinesView.swift */,
+				1FBA962C2E54EE4F00DC42CF /* TeamRosterView.swift */,
 				002C00000000000000000001 /* TrackAttemptView.swift */,
 				002D00000000000000000001 /* LeaderboardView.swift */,
 				003100000000000000000001 /* SettingsView.swift */,
@@ -192,6 +195,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1FBA962D2E54EE4F00DC42CF /* TeamRosterView.swift in Sources */,
 				007100000000000000000003 /* ContentView.swift in Sources */,
 				1F2CB7E12E529A2000710F27 /* SectionEditorView.swift in Sources */,
 				00710000000000000000000A /* StuntTrackApp.swift in Sources */,
