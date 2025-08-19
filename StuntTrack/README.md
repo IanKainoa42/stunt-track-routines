@@ -12,13 +12,42 @@
 - **Delete teams** with confirmation dialogs
 - **Search and filter** teams in real-time
 - **Real-time hit rate** calculations
+- **Team roster management** with athlete tracking
 
-### 📊 Attempt Tracking
-- **Log stunt attempts** with detailed categorization
-- **Track performance metrics**: falls, bubbles, tumbles, and more
-- **Add optional deductions** and notes
-- **Quick attempt logging** with customizable defaults
-- **Real-time validation** and error handling
+### 👥 Athlete Management
+- **Comprehensive athlete profiles** with positions (base, flyer, backspot, frontspot, tumbler, jumper, dancer)
+- **Athlete assignment to deductions** for accountability tracking
+- **Individual athlete statistics** and performance metrics
+- **Team roster views** with search and filtering
+- **Athlete position tracking** with visual indicators
+
+### 📊 Advanced Attempt Tracking
+- **Smart run thru selection** with automatic skill category inclusion:
+  - **Full Out**: Complete routine with all skill categories
+  - **Tumble Full Out**: All tumbling passes in routine
+  - **Stunt Full Out**: All stunts, lifts, pyramids, and tosses
+  - **Section Practice**: Manual selection of specific routine sections
+- **Automatic attempt calculation** based on routine template data
+- **Real-time skill count updates** as sections are selected
+- **Enhanced attempt categorization** with detailed metadata
+
+### 🚨 Enhanced Deduction System
+- **Comprehensive deduction types** with standardized values:
+  - **Building Deductions**: Bobble (-0.25), Fall (-0.75), Major Fall (-1.25)
+  - **Athlete Deductions**: Fall (-0.15), Major Fall (-0.25)
+  - **Skill Deductions**: Missed Skill (-0.5)
+- **Athlete assignment to deductions** for individual accountability
+- **Custom deduction amounts** with override capabilities
+- **Deduction notes and documentation** for coaching feedback
+- **Real-time total deduction calculation** and display
+
+### 📝 Routine Management
+- **Create and edit routines** with custom sections and components
+- **Template-based routine building** for consistency
+- **Section-by-section breakdown** with skill categorization
+- **Routine scoring and tracking** for performance analysis
+- **Reusable routine templates** for different teams
+- **Skill category support**: Stunts, Tumbling, Jumps, Dance, Pyramids, Tosses, Lifts
 
 ### 🥇 Leaderboard
 - **Real-time team rankings** with live updates
@@ -41,18 +70,19 @@
 - **Data backup and restore** options
 - **Error handling** and recovery
 
-### 📝 Routine Management
-- **Create and edit routines** with custom sections and components
-- **Template-based routine building** for consistency
-- **Section-by-section breakdown** with skill categorization
-- **Routine scoring and tracking** for performance analysis
-- **Reusable routine templates** for different teams
-
 ---
 
 ## 🔧 Recent Improvements & Fixes
 
-### ✅ Type Resolution & Build Fixes (Latest Update)
+### ✅ Major Enhancement: Advanced Tracking System (Latest Update)
+- **Enhanced TrackAttemptView** with intelligent run thru selection and automatic skill calculation
+- **Athlete management system** with comprehensive roster tracking and position management
+- **Advanced deduction system** with athlete assignment and standardized deduction types
+- **Smart attempt calculation** based on routine template data and selected sections
+- **Improved UI/UX** with better visual feedback and organization
+- **Team roster management** with athlete addition, editing, and position tracking
+
+### ✅ Type Resolution & Build Fixes
 - **Fixed compilation errors** - Resolved "Cannot find type" errors in DataService
 - **Improved data architecture** - Made model types consistently public across the codebase
 - **Enhanced routine management** - Added comprehensive routine editing and template system
@@ -60,16 +90,18 @@
 - **Xcode project optimization** - Ensured all view files are properly included in build target
 
 ### 🆕 New Features Added
+- **TeamRosterView** - Complete athlete management interface
 - **RoutineEditorView** - Complete routine creation and editing interface
 - **SectionEditorView** - Detailed section management for routines
 - **RoutinesView** - List and manage all routine templates
-- **Enhanced DataService** - Improved data management with routine template support
+- **Enhanced DataService** - Improved data management with athlete and routine template support
 
 ### 🛠️ Technical Improvements
 - **Public API consistency** - All model types now have proper public access modifiers
 - **Better error handling** - Improved type safety and compilation reliability
 - **Modular architecture** - Cleaner separation between Models, Services, and Views
 - **Build optimization** - Resolved all Swift compiler type resolution issues
+- **Enhanced data models** - Added athlete tracking, improved deduction system, and routine management
 
 ---
 
@@ -82,14 +114,17 @@
 - **Async/Await**: Modern concurrency for data operations
 
 ### Data Models
-- `Team`: Team information and performance metrics
-- `Attempt`: Individual stunt attempts with metadata
-- `RoutineTemplate`: Predefined routine structures
+- `Team`: Team information, performance metrics, and athlete roster
+- `Athlete`: Individual athlete profiles with positions and team association
+- `Attempt`: Individual stunt attempts with metadata and athlete tracking
+- `RoutineTemplate`: Predefined routine structures with skill categorization
 - `RunRecord`: Complete routine execution records
-- `SkillCategory`: Categorization of cheerleading skills
+- `SkillCategory`: Comprehensive categorization of cheerleading skills
+- `DeductionType`: Standardized deduction categories with values
+- `DeductionEntry`: Individual deductions with athlete assignment
 
 ### Services
-- `DataService`: Centralized data management
+- `DataService`: Centralized data management with athlete and routine support
 - `CoreDataStack`: Core Data configuration and management
 - Mock services for development and testing
 
@@ -100,20 +135,21 @@
 ```
 StuntTrack/
 ├── 📱 Models/
-│   ├── Team.swift          # Team data model with stats
-│   ├── Attempt.swift       # Attempt tracking model
-│   └── Models.swift        # Core data models and enums
+│   ├── Team.swift          # Team data model with stats and athlete roster
+│   ├── Attempt.swift       # Attempt tracking model with enhanced metadata
+│   └── Models.swift        # Core data models, enums, and athlete definitions
 ├── 🎨 Views/
 │   ├── TeamListView.swift      # List of all teams
-│   ├── TeamDetailView.swift    # Detailed team information
-│   ├── TrackAttemptView.swift  # Log new attempts
+│   ├── TeamDetailView.swift    # Detailed team information with roster preview
+│   ├── TeamRosterView.swift    # Complete athlete management interface
+│   ├── TrackAttemptView.swift  # Advanced attempt logging with smart selection
 │   ├── LeaderboardView.swift   # Team rankings
 │   ├── RoutineEditorView.swift # Create and edit routines
 │   ├── SectionEditorView.swift # Manage routine sections
 │   ├── RoutinesView.swift      # List and manage routines
 │   └── SettingsView.swift      # App settings and preferences
 ├── 🔧 Services/
-│   └── DataService.swift       # Data management service
+│   └── DataService.swift       # Enhanced data management service
 ├── 💾 StuntTrack.xcdatamodeld/    # Core Data model
 ├── ⚙️ CoreDataStack.swift          # Core Data configuration
 ├── 🏠 ContentView.swift            # Main tab-based interface
@@ -152,10 +188,10 @@ StuntTrack/
 
 ### Core Data Setup
 The app includes a pre-configured Core Data model (`StuntTrack.xcdatamodeld`) with all necessary entities:
-- `CDTeam`: Team data storage
+- `CDTeam`: Team data storage with athlete relationships
 - `CDRunRecord`: Attempt and performance records
 - `CDRoutineTemplate`: Routine template storage
-- Additional supporting entities
+- Additional supporting entities for athlete and deduction tracking
 
 ---
 
@@ -167,18 +203,39 @@ The app includes a pre-configured Core Data model (`StuntTrack.xcdatamodeld`) wi
 3. **Enter** team name
 4. **Tap** "Save Team"
 
-### Logging an Attempt
+### Managing Team Roster
+1. **Go to** Teams tab and select a team
+2. **Tap** "View All" in the Roster section
+3. **Add athletes** with positions and numbers
+4. **Edit athlete information** as needed
+5. **Track individual athlete performance** and deductions
+
+### Logging an Advanced Attempt
 1. **Go to** Track tab
 2. **Select** a team
-3. **Choose** attempt type (stunt, fall, bubble, etc.)
-4. **Add** optional deduction and notes
-5. **Tap** "Log Attempt"
+3. **Choose run thru type**:
+   - **Full Out**: Complete routine
+   - **Tumble Full Out**: All tumbling skills
+   - **Stunt Full Out**: All stunts and lifts
+   - **Section Practice**: Select specific sections
+4. **View automatic attempt calculation** based on routine data
+5. **Add deductions** with athlete assignment
+6. **Add** optional notes
+7. **Tap** "Log Attempt"
+
+### Adding Deductions with Athlete Tracking
+1. **In Track Attempt View**, tap "Add Deduction"
+2. **Select deduction type** from standardized categories
+3. **Adjust amount** if needed (defaults provided)
+4. **Assign athletes** involved in the deduction
+5. **Add notes** for coaching feedback
+6. **Save deduction** to the attempt
 
 ### Viewing Team Details
 1. **Tap** on any team in the Teams list
-2. **View** comprehensive statistics
-3. **See** recent attempts
-4. **Monitor** performance trends
+2. **View** comprehensive statistics and roster
+3. **See** recent attempts and performance trends
+4. **Monitor** athlete-specific performance data
 
 ### Customizing Settings
 1. **Go to** Settings tab
@@ -195,6 +252,12 @@ The app includes a pre-configured Core Data model (`StuntTrack.xcdatamodeld`) wi
 - **Total Deductions**: Cumulative penalty points
 - **Attempts**: Total number of recorded attempts
 - **Deductions per Attempt**: Average penalty per attempt
+- **Athlete Count**: Number of athletes on roster
+
+### Athlete Information
+- **Position**: Base, Flyer, Backspot, Frontspot, Tumbler, Jumper, Dancer
+- **Performance Tracking**: Individual attempt and deduction statistics
+- **Team Association**: Direct link to team for data integrity
 
 ### Attempt Types
 - **⭐ Stunt**: Successful stunt completion
@@ -203,6 +266,20 @@ The app includes a pre-configured Core Data model (`StuntTrack.xcdatamodeld`) wi
 - **🤸 Tumble**: Tumbling touch or step
 - **👆 Touch**: General touch or step
 - **💩 Mess**: Other mistakes or issues
+
+### Deduction Categories
+- **🏗️ Building**: Bobble (-0.25), Fall (-0.75), Major Fall (-1.25)
+- **👤 Athlete**: Fall (-0.15), Major Fall (-0.25)
+- **🎯 Skill**: Missed Skill (-0.5)
+
+### Skill Categories
+- **⭐ Stunts**: Stunt performance and execution
+- **🤸 Tumbling**: Tumbling passes and skills
+- **💫 Jumps**: Jump sequences and execution
+- **💃 Dance**: Dance elements and choreography
+- **🔺 Pyramids**: Pyramid building and execution
+- **⬆️ Tosses**: Toss skills and execution
+- **💪 Lifts**: Lift skills and execution
 
 ---
 
@@ -234,10 +311,12 @@ The app includes a pre-configured Core Data model (`StuntTrack.xcdatamodeld`) wi
 ### Planned Features
 - **Firebase integration** for cloud sync
 - **Advanced analytics** and reporting
-- **Routine template management**
-- **Performance trend analysis**
-- **Team comparison tools**
+- **Individual athlete performance** dashboards
+- **Routine template sharing** between teams
+- **Performance trend analysis** with charts
+- **Team comparison tools** and benchmarking
 - **Export to various formats** (PDF, CSV)
+- **Video integration** for attempt documentation
 
 ### Technical Improvements
 - **Unit tests** for data services
@@ -245,6 +324,7 @@ The app includes a pre-configured Core Data model (`StuntTrack.xcdatamodeld`) wi
 - **Performance monitoring** and optimization
 - **Accessibility improvements**
 - **Localization support**
+- **Offline-first architecture** improvements
 
 ---
 
@@ -263,7 +343,7 @@ For technical support or feature requests, please:
 
 ---
 
-> **Note**: This app is designed for cheerleading teams and coaches to track performance and improve training outcomes. Ensure all data is used responsibly and in accordance with team policies.
+> **Note**: This app is designed for cheerleading teams and coaches to track performance and improve training outcomes. The enhanced athlete tracking and deduction system provides comprehensive accountability and performance analysis. Ensure all data is used responsibly and in accordance with team policies.
 
 ---
 
