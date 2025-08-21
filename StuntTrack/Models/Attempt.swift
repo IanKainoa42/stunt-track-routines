@@ -6,12 +6,12 @@ public struct Attempt: Identifiable, Codable {
     public let type: AttemptType
     public let runThruType: RunThruType
     public let routineSections: [UUID]
-    public let skillCategories: [SkillCategory]
+    public let skillCategories: [ComponentCategory]
     public let deductions: [DeductionEntry]
     public let timestamp: Date
     public let notes: String?
     
-    public init(id: String = UUID().uuidString, teamId: String, type: AttemptType, runThruType: RunThruType = .fullOut, routineSections: [UUID] = [], skillCategories: [SkillCategory] = [], deductions: [DeductionEntry] = [], timestamp: Date = Date(), notes: String? = nil) {
+    public init(id: String = UUID().uuidString, teamId: String, type: AttemptType, runThruType: RunThruType = .fullOut, routineSections: [UUID] = [], skillCategories: [ComponentCategory] = [], deductions: [DeductionEntry] = [], timestamp: Date = Date(), notes: String? = nil) {
         self.id = id
         self.teamId = teamId
         self.type = type
@@ -84,15 +84,15 @@ public enum RunThruType: String, CaseIterable, Codable {
         }
     }
     
-    // Returns the skill categories that should be included for this run thru type
-    public var includedSkillCategories: [SkillCategory] {
+    // Returns the component categories that should be included for this run thru type
+    public var includedComponentCategories: [ComponentCategory] {
         switch self {
         case .fullOut:
-            return SkillCategory.allCases
+            return ComponentCategory.allCases
         case .tumbleFullOut:
-            return [.tumbling]
+            return [.tumblingRunning, .tumblingStanding]
         case .stuntFullOut:
-            return [.stunts, .lifts, .pyramids, .tosses]
+            return [.stunts, .pyramid, .tosses]
         case .sectionPractice:
             return [] // Will be determined by selected sections
         }
@@ -170,7 +170,7 @@ extension Attempt {
             type: .stunt, 
             runThruType: .stuntFullOut,
             routineSections: [UUID()],
-            skillCategories: [.tumbling],
+            skillCategories: [.tumblingRunning],
             timestamp: Date().addingTimeInterval(-900)
         ),
         Attempt(

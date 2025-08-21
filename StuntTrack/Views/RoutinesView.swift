@@ -22,7 +22,8 @@ struct RoutinesView: View {
         // Filter by search text
         if !searchText.isEmpty {
             routines = routines.filter { routine in
-                routine.teamName.localizedCaseInsensitiveContains(searchText) ||
+                let teamName = dataService.teams.first(where: { $0.id == routine.teamId })?.name ?? "Unknown Team"
+                return teamName.localizedCaseInsensitiveContains(searchText) ||
                 routine.sections.contains { section in
                     section.name.localizedCaseInsensitiveContains(searchText)
                 }
@@ -32,78 +33,87 @@ struct RoutinesView: View {
         return routines
     }
     
+    private var teamFilterSection: some View {
+        Group {
+            if !dataService.teams.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 12) {
+                        Button(action: { selectedTeamFilter = nil }) {
+                            Text("All Teams")
+                                .padding(.horizontal, 16)
+                                .padding(.vertical, 8)
+                                .background(selectedTeamFilter == nil ? Color.blue : Color(.systemGray5))
+                                .foregroundColor(selectedTeamFilter == nil ? .white : .primary)
+                                .cornerRadius(20)
+                        }
+                        
+                        ForEach(dataService.teams) { team in
+                            Button(action: { selectedTeamFilter = team.id }) {
+                                Text(team.name)
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 8)
+                                    .background(selectedTeamFilter == team.id ? Color.blue : Color(.systemGray5))
+                                    .foregroundColor(selectedTeamFilter == team.id ? .white : .primary)
+                                    .cornerRadius(20)
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                .padding(.vertical, 8)
+                .background(Color(.systemGray6))
+            }
+        }
+    }
+    
+    private var routinesListSection: some View {
+        Group {
+            if filteredRoutines.isEmpty {
+                VStack(spacing: 16) {
+                    Image(systemName: "figure.cheerleading")
+                        .font(.system(size: 60))
+                        .foregroundColor(.gray)
+                    
+                    Text(searchText.isEmpty && selectedTeamFilter == nil ? "No routines yet" : "No matching routines")
+                        .font(.headline)
+                        .foregroundColor(.secondary)
+                    
+                    if searchText.isEmpty && selectedTeamFilter == nil {
+                        Text("Create your first routine template to get started")
+                            .font(.subheadline)
+                            .foregroundColor(.secondary)
+                            .multilineTextAlignment(.center)
+                        
+                        Button(action: { showingCreateRoutine = true }) {
+                            Label("Create Routine", systemImage: "plus.circle.fill")
+                                .font(.headline)
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+                }
+                .padding()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                List {
+                    ForEach(filteredRoutines) { routine in
+                        RoutineCardView(
+                            routine: routine,
+                            onEdit: { editRoutine(routine) },
+                            onClone: { cloneRoutine(routine) },
+                            onDelete: { deleteRoutine(routine) }
+                        )
+                    }
+                }
+                .listStyle(PlainListStyle())
+            }
+        }
+    }
+    
     var body: some View {
         NavigationView {
             VStack(spacing: 0) {
-                // Team Filter
-                if !dataService.teams.isEmpty {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 12) {
-                            Button(action: { selectedTeamFilter = nil }) {
-                                Text("All Teams")
-                                    .padding(.horizontal, 16)
-                                    .padding(.vertical, 8)
-                                    .background(selectedTeamFilter == nil ? Color.blue : Color(.systemGray5))
-                                    .foregroundColor(selectedTeamFilter == nil ? .white : .primary)
-                                    .cornerRadius(20)
-                            }
-                            
-                            ForEach(dataService.teams) { team in
-                                Button(action: { selectedTeamFilter = team.id }) {
-                                    Text(team.name)
-                                        .padding(.horizontal, 16)
-                                        .padding(.vertical, 8)
-                                        .background(selectedTeamFilter == team.id ? Color.blue : Color(.systemGray5))
-                                        .foregroundColor(selectedTeamFilter == team.id ? .white : .primary)
-                                        .cornerRadius(20)
-                                }
-                            }
-                        }
-                        .padding(.horizontal)
-                    }
-                    .padding(.vertical, 8)
-                    .background(Color(.systemGray6))
-                }
-                
-                // Routines List
-                if filteredRoutines.isEmpty {
-                    VStack(spacing: 16) {
-                        Image(systemName: "figure.cheerleading")
-                            .font(.system(size: 60))
-                            .foregroundColor(.gray)
-                        
-                        Text(searchText.isEmpty && selectedTeamFilter == nil ? "No routines yet" : "No matching routines")
-                            .font(.headline)
-                            .foregroundColor(.secondary)
-                        
-                        if searchText.isEmpty && selectedTeamFilter == nil {
-                            Text("Create your first routine template to get started")
-                                .font(.subheadline)
-                                .foregroundColor(.secondary)
-                                .multilineTextAlignment(.center)
-                            
-                            Button(action: { showingCreateRoutine = true }) {
-                                Label("Create Routine", systemImage: "plus.circle.fill")
-                                    .font(.headline)
-                            }
-                            .buttonStyle(.borderedProminent)
-                        }
-                    }
-                    .padding()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else {
-                    List {
-                        ForEach(filteredRoutines) { routine in
-                            RoutineCardView(
-                                routine: routine,
-                                onEdit: { editRoutine(routine) },
-                                onClone: { cloneRoutine(routine) },
-                                onDelete: { deleteRoutine(routine) }
-                            )
-                        }
-                    }
-                    .listStyle(PlainListStyle())
-                }
+                teamFilterSection
+                routinesListSection
             }
             .navigationTitle("Routines")
             .searchable(text: $searchText, prompt: "Search routines")
@@ -121,8 +131,9 @@ struct RoutinesView: View {
                 CreateRoutineView()
             }
             .sheet(isPresented: $showingRoutineEditor) {
-                if let routine = routineToEdit {
-                                            RoutineEditorView(team: Team(id: routine.teamId, name: routine.teamName), template: routine)
+                if let routine = routineToEdit,
+                   let team = dataService.teams.first(where: { $0.id == routine.teamId }) {
+                    RoutineEditorView(team: team, template: routine)
                         .environmentObject(dataService)
                 }
             }
@@ -141,7 +152,8 @@ struct RoutinesView: View {
     
     private func cloneRoutine(_ routine: RoutineTemplate) {
         // TODO: Show team selection for cloning
-        print("Clone routine: \(routine.teamName)")
+        let teamName = dataService.teams.first(where: { $0.id == routine.teamId })?.name ?? "Unknown Team"
+        print("Clone routine: \(teamName)")
     }
     
     private func deleteRoutine(_ routine: RoutineTemplate) {
@@ -169,13 +181,18 @@ struct RoutineCardView: View {
     let onClone: () -> Void
     let onDelete: () -> Void
     
+    @EnvironmentObject private var dataService: DataService
     @State private var showingActionSheet = false
+    
+    private var teamName: String {
+        dataService.teams.first(where: { $0.id == routine.teamId })?.name ?? "Unknown Team"
+    }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(routine.teamName)
+                    Text(teamName)
                         .font(.headline)
                         .foregroundColor(.primary)
                     
@@ -337,7 +354,6 @@ struct CreateRoutineView: View {
         
         let newRoutine = RoutineTemplate(
             teamId: team.id,
-            teamName: team.name,
             sections: []
         )
         

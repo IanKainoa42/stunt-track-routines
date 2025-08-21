@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 struct RoutineEditorView: View {
     @Environment(\.dismiss) private var dismiss
@@ -21,8 +20,7 @@ struct RoutineEditorView: View {
         } else {
             self._routineTemplate = State(initialValue: RoutineTemplate(
                 teamId: team.id,
-                teamName: team.name,
-                sections: []
+                sections: seedSections(count: 10)
             ))
         }
     }
@@ -110,11 +108,9 @@ struct RoutineEditorView: View {
                 }
             }
             .sheet(item: $selectedSection) { section in
-                SectionEditorView(
-                    section: section,
-                    onSave: { updatedSection in
-                        updateSection(updatedSection)
-                    }
+                SectionDetailView(
+                    templateId: routineTemplate.id,
+                    sectionId: section.id
                 )
             }
             .alert("Error", isPresented: $showingErrorAlert) {
@@ -129,15 +125,9 @@ struct RoutineEditorView: View {
         let newSection = RoutineSection(
             name: name,
             order: routineTemplate.sections.count,
-            components: []
+            components: RoutineComponent.defaultBuckets()
         )
         routineTemplate.sections.append(newSection)
-    }
-    
-    private func updateSection(_ updatedSection: RoutineSection) {
-        if let index = routineTemplate.sections.firstIndex(where: { $0.id == updatedSection.id }) {
-            routineTemplate.sections[index] = updatedSection
-        }
     }
     
     private func deleteSection(_ section: RoutineSection) {
@@ -198,7 +188,7 @@ struct SectionCardView: View {
                         .font(.headline)
                         .foregroundColor(.primary)
                     
-                    Text("\(section.components.count) components")
+                    Text("\(section.totalCount) skills")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -241,13 +231,12 @@ struct SectionCardView: View {
 }
 
 struct ComponentChipView: View {
-    let component: SectionComponent
+    let component: RoutineComponent
     
     var body: some View {
         HStack(spacing: 6) {
-            Image(systemName: component.category.icon)
+            Text(component.category.emoji)
                 .font(.caption)
-                .foregroundColor(Color(component.category.color))
             
             Text(component.category.displayName)
                 .font(.caption)
@@ -264,46 +253,8 @@ struct ComponentChipView: View {
         .cornerRadius(8)
         .overlay(
             RoundedRectangle(cornerRadius: 8)
-                .stroke(Color(component.category.color).opacity(0.3), lineWidth: 1)
+                .stroke(Color.gray.opacity(0.3), lineWidth: 1)
         )
-    }
-}
-
-struct AddSectionView: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var sectionName = ""
-    
-    let onSave: (String) -> Void
-    
-    var body: some View {
-        NavigationView {
-            Form {
-                Section("Section Information") {
-                    TextField("Section Name", text: $sectionName)
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
-                }
-                
-                Section {
-                    Button("Add Section") {
-                        let name = sectionName.trimmingCharacters(in: .whitespacesAndNewlines)
-                        if !name.isEmpty {
-                            onSave(name)
-                            dismiss()
-                        }
-                    }
-                    .disabled(sectionName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                }
-            }
-            .navigationTitle("Add Section")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") {
-                        dismiss()
-                    }
-                }
-            }
-        }
     }
 }
 

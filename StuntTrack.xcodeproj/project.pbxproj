@@ -22,8 +22,10 @@
 		007200000000000000000003 /* (null) in Resources */ = {isa = PBXBuildFile; };
 		1F2CB7DD2E52989000710F27 /* DataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003200000000000000000001 /* DataService.swift */; };
 		1F2CB7DF2E529A0800710F27 /* RoutineEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2CB7DE2E529A0800710F27 /* RoutineEditorView.swift */; };
-		1F2CB7E12E529A2000710F27 /* SectionEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2CB7E02E529A2000710F27 /* SectionEditorView.swift */; };
 		1F2CB7E32E529A2E00710F27 /* RoutinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F2CB7E22E529A2E00710F27 /* RoutinesView.swift */; };
+		1F6792622E569EE7007B56DF /* SectionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6792612E569EE7007B56DF /* SectionDetailView.swift */; };
+		1F6792652E569EFC007B56DF /* AddSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6792632E569EFC007B56DF /* AddSectionView.swift */; };
+		1F6792662E569EFC007B56DF /* ComponentDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6792642E569EFC007B56DF /* ComponentDetailView.swift */; };
 		1FBA962D2E54EE4F00DC42CF /* TeamRosterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBA962C2E54EE4F00DC42CF /* TeamRosterView.swift */; };
 /* End PBXBuildFile section */
 
@@ -44,8 +46,10 @@
 		003200000000000000000001 /* DataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataService.swift; sourceTree = "<group>"; };
 		003300000000000000000001 /* CoreDataStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDataStack.swift; sourceTree = "<group>"; };
 		1F2CB7DE2E529A0800710F27 /* RoutineEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineEditorView.swift; sourceTree = "<group>"; };
-		1F2CB7E02E529A2000710F27 /* SectionEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionEditorView.swift; sourceTree = "<group>"; };
 		1F2CB7E22E529A2E00710F27 /* RoutinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutinesView.swift; sourceTree = "<group>"; };
+		1F6792612E569EE7007B56DF /* SectionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionDetailView.swift; sourceTree = "<group>"; };
+		1F6792632E569EFC007B56DF /* AddSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSectionView.swift; sourceTree = "<group>"; };
+		1F6792642E569EFC007B56DF /* ComponentDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentDetailView.swift; sourceTree = "<group>"; };
 		1FBA962C2E54EE4F00DC42CF /* TeamRosterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamRosterView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -104,9 +108,11 @@
 		001600000000000000000001 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				1F6792632E569EFC007B56DF /* AddSectionView.swift */,
+				1F6792642E569EFC007B56DF /* ComponentDetailView.swift */,
+				1F6792612E569EE7007B56DF /* SectionDetailView.swift */,
 				002A00000000000000000001 /* TeamListView.swift */,
 				002B00000000000000000001 /* TeamDetailView.swift */,
-				1F2CB7E02E529A2000710F27 /* SectionEditorView.swift */,
 				1F2CB7DE2E529A0800710F27 /* RoutineEditorView.swift */,
 				1F2CB7E22E529A2E00710F27 /* RoutinesView.swift */,
 				1FBA962C2E54EE4F00DC42CF /* TeamRosterView.swift */,
@@ -197,10 +203,12 @@
 			files = (
 				1FBA962D2E54EE4F00DC42CF /* TeamRosterView.swift in Sources */,
 				007100000000000000000003 /* ContentView.swift in Sources */,
-				1F2CB7E12E529A2000710F27 /* SectionEditorView.swift in Sources */,
 				00710000000000000000000A /* StuntTrackApp.swift in Sources */,
 				007100000000000000000004 /* Team.swift in Sources */,
 				1F2CB7DD2E52989000710F27 /* DataService.swift in Sources */,
+				1F6792622E569EE7007B56DF /* SectionDetailView.swift in Sources */,
+				1F6792652E569EFC007B56DF /* AddSectionView.swift in Sources */,
+				1F6792662E569EFC007B56DF /* ComponentDetailView.swift in Sources */,
 				007100000000000000000005 /* Attempt.swift in Sources */,
 				007100000000000000000006 /* TeamListView.swift in Sources */,
 				007100000000000000000007 /* TeamDetailView.swift in Sources */,

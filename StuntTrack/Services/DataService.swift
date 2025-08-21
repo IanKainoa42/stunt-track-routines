@@ -19,6 +19,8 @@ protocol DataServiceProtocol: ObservableObject {
     func fetchRoutineTemplates(for teamId: String?) async throws -> [RoutineTemplate]
     func saveRoutineTemplate(_ template: RoutineTemplate) async throws
     func deleteRoutineTemplate(_ templateId: UUID) async throws
+    func fetchRoutineTemplateById(_ templateId: UUID) async throws -> RoutineTemplate?
+    func upsertRoutineTemplate(_ template: RoutineTemplate) async throws
     
     func fetchRunRecords(for teamId: String?) async throws -> [RunRecord]
     func saveRunRecord(_ record: RunRecord) async throws
@@ -26,7 +28,7 @@ protocol DataServiceProtocol: ObservableObject {
     
     func getRunThruStats(for teamId: String) -> [RunThruType: RunThruStats]
     func getRoutineSectionStats(for teamId: String) -> [UUID: RoutineSectionStats]
-    func getSkillCategoryStats(for teamId: String) -> [SkillCategory: SkillCategoryStats]
+    func getSkillCategoryStats(for teamId: String) -> [ComponentCategory: SkillCategoryStats]
     func getAthleteStats(for athleteId: UUID) -> AthleteStats?
 }
 
@@ -155,6 +157,20 @@ class DataService: DataServiceProtocol {
         }
     }
     
+    func fetchRoutineTemplateById(_ templateId: UUID) async throws -> RoutineTemplate? {
+        return routineTemplates.first { $0.id == templateId }
+    }
+    
+    func upsertRoutineTemplate(_ template: RoutineTemplate) async throws {
+        await MainActor.run {
+            if let index = self.routineTemplates.firstIndex(where: { $0.id == template.id }) {
+                self.routineTemplates[index] = template
+            } else {
+                self.routineTemplates.append(template)
+            }
+        }
+    }
+    
     // MARK: - Run Record Management
     func fetchRunRecords(for teamId: String?) async throws -> [RunRecord] {
         if let teamId = teamId {
@@ -253,11 +269,11 @@ class DataService: DataServiceProtocol {
     }
     
     // MARK: - Skill Category Analysis Methods
-    func getSkillCategoryStats(for teamId: String) -> [SkillCategory: SkillCategoryStats] {
+    func getSkillCategoryStats(for teamId: String) -> [ComponentCategory: SkillCategoryStats] {
         let teamAttempts = attempts.filter { $0.teamId == teamId }
-        var stats: [SkillCategory: SkillCategoryStats] = [:]
+        var stats: [ComponentCategory: SkillCategoryStats] = [:]
         
-        for category in SkillCategory.allCases {
+        for category in ComponentCategory.allCases {
             let categoryAttempts = teamAttempts.filter { $0.skillCategories.contains(category) }
             if !categoryAttempts.isEmpty {
                 let totalAttempts = categoryAttempts.count
@@ -320,7 +336,7 @@ struct RoutineSectionStats {
 
 // MARK: - Skill Category Stats Model
 struct SkillCategoryStats {
-    let category: SkillCategory
+    let category: ComponentCategory
     let totalAttempts: Int
     let successfulAttempts: Int
     let totalDeductions: Double
@@ -385,6 +401,10 @@ class MockDataService: DataServiceProtocol {
     }
     func saveRoutineTemplate(_ template: RoutineTemplate) async throws { }
     func deleteRoutineTemplate(_ templateId: UUID) async throws { }
+    func fetchRoutineTemplateById(_ templateId: UUID) async throws -> RoutineTemplate? {
+        return RoutineTemplate.sampleData.first { $0.id == templateId }
+    }
+    func upsertRoutineTemplate(_ template: RoutineTemplate) async throws { }
     
     func fetchRunRecords(for teamId: String?) async throws -> [RunRecord] { return RunRecord.sampleData }
     func saveRunRecord(_ record: RunRecord) async throws { }
@@ -442,11 +462,11 @@ class MockDataService: DataServiceProtocol {
         return stats
     }
     
-    func getSkillCategoryStats(for teamId: String) -> [SkillCategory: SkillCategoryStats] {
+    func getSkillCategoryStats(for teamId: String) -> [ComponentCategory: SkillCategoryStats] {
         let teamAttempts = attempts.filter { $0.teamId == teamId }
-        var stats: [SkillCategory: SkillCategoryStats] = [:]
+        var stats: [ComponentCategory: SkillCategoryStats] = [:]
         
-        for category in SkillCategory.allCases {
+        for category in ComponentCategory.allCases {
             let categoryAttempts = teamAttempts.filter { $0.skillCategories.contains(category) }
             if !categoryAttempts.isEmpty {
                 let totalAttempts = categoryAttempts.count
